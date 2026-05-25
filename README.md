@@ -5,7 +5,7 @@ A fun entertainment web app that generates hilarious personality analyses for yo
 ## ✨ Features
 
 - 📸 **Upload Pet Photos**: Drag & drop or select photos of your cats and dogs
-- 🎲 **Random Personality Generation**: 20+ hilarious personalities to discover
+- 🎲 **Random Personality Generation**: 100+ hilarious personalities to discover
 - 📱 **Mobile First Design**: Optimized for phone screenshots and sharing
 - 🚀 **Instant Results**: Get your pet's personality in seconds
 - 📤 **Share & Download**: Share results directly or download as images

@@ -26,7 +26,7 @@ const Examples: React.FC = () => {
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-gray-500 mb-4">20+ hilarious personalities to discover</p>
+          <p className="text-gray-500 mb-4">100+ hilarious personalities to discover</p>
           <a 
             href="#upload"
             className="inline-flex items-center gap-2 text-orange-500 font-medium hover:text-orange-600 transition-colors"
