@@ -18,7 +18,7 @@ const Examples: React.FC = () => {
               key={index}
               className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
-              <div className="text-4xl mb-4">{personality.emoji}</div>
+              <div className="text-4xl mb-4">🐾</div>
               <h3 className="font-bold text-lg text-gray-900 mb-2">{personality.title}</h3>
               <p className="text-gray-500 text-sm line-clamp-2">{personality.summary}</p>
             </div>

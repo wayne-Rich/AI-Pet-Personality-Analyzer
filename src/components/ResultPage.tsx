@@ -14,7 +14,7 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
   const resultRef = useRef<HTMLDivElement>(null);
 
   const handleShare = async () => {
-    const text = `My pet is a ${personality.emoji} ${personality.title}! Check out their hilarious traits: ${personality.traits.slice(0, 2).join(', ')}. Discover your pet's personality at: https://petpersonality.fun`;
+    const text = `My pet is a ${personality.title}! Threat Level: ${personality.threatLevel} | Zombie Apocalypse: ${personality.zombieApocalypse}. ${personality.specialTrait} Discover your pet's personality at: https://petpersonality.fun`;
     
     if (navigator.share) {
       try {
@@ -44,10 +44,7 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
     const scale = 2;
     const width = rect.width;
     const imgHeight = 288;
-    const traits = personality.traits.slice(0, 5);
-    const traitGap = 36;
-    const traitYStart = imgHeight + 145;
-    const finalHeight = traitYStart + traits.length * traitGap + 150;
+    const finalHeight = imgHeight + 280;
     
     canvas.width = width * scale;
     canvas.height = finalHeight * scale;
@@ -88,47 +85,56 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
     ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#1f2937';
     ctx.textAlign = 'center';
-    ctx.fillText(`${personality.emoji} AI Analyzed`, 16 + 65, 16 + 22);
+    ctx.fillText('🔮 AI Analyzed', 16 + 65, 16 + 22);
 
     ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#ea580c';
     ctx.textAlign = 'center';
     ctx.fillText("Your Pet's Personality", width / 2, imgHeight + 50);
 
-    ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#111827';
     ctx.textAlign = 'center';
-    ctx.fillText(`${personality.emoji} ${personality.title}`, width / 2, imgHeight + 85);
+    ctx.fillText(personality.title, width / 2, imgHeight + 85);
 
     ctx.font = '600 14px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#374151';
     ctx.textAlign = 'left';
-    ctx.fillText('🎯 Key Traits', 24, imgHeight + 120);
-
-    let traitY = traitYStart;
-    traits.forEach((trait) => {
-      ctx.fillStyle = '#f3f4f6';
-      ctx.beginPath();
-      const traitWidth = Math.min(ctx.measureText(trait).width + 24, width - 48);
-      ctx.roundRect(24, traitY - 14, traitWidth, 28, 12);
-      ctx.fill();
-      
-      ctx.font = '13px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillStyle = '#374151';
-      ctx.textAlign = 'center';
-      ctx.fillText(trait, 24 + traitWidth / 2, traitY);
-      
-      traitY += traitGap;
-    });
+    ctx.fillText('📊 Threat Level', 24, imgHeight + 120);
+    
+    ctx.fillStyle = '#f3f4f6';
+    ctx.beginPath();
+    ctx.roundRect(24, imgHeight + 130, 150, 32, 12);
+    ctx.fill();
+    
+    ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#ef4444';
+    ctx.textAlign = 'center';
+    ctx.fillText(personality.threatLevel, 24 + 75, imgHeight + 150);
 
     ctx.font = '600 14px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#374151';
     ctx.textAlign = 'left';
-    ctx.fillText('📝 Personality Summary', 24, traitY + 15);
+    ctx.fillText('🧟 Zombie Apocalypse', width - 180, imgHeight + 120);
+    
+    ctx.fillStyle = personality.zombieApocalypse === 'YES' ? '#22c55e' : personality.zombieApocalypse === 'NO' ? '#ef4444' : '#f59e0b';
+    ctx.beginPath();
+    ctx.roundRect(width - 176, imgHeight + 130, 150, 32, 12);
+    ctx.fill();
+    
+    ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(personality.zombieApocalypse, width - 176 + 75, imgHeight + 150);
+
+    ctx.font = '600 14px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#374151';
+    ctx.textAlign = 'left';
+    ctx.fillText('🎯 Special Trait', 24, imgHeight + 175);
 
     ctx.fillStyle = '#fef3c7';
     ctx.beginPath();
-    ctx.roundRect(24, traitY + 30, width - 48, 80, 16);
+    ctx.roundRect(24, imgHeight + 185, width - 48, 40, 12);
     ctx.fill();
 
     ctx.font = '14px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -136,10 +142,10 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     
-    const summary = personality.summary;
+    const specialTrait = personality.specialTrait;
     const maxWidth = width - 80;
-    let summaryY = traitY + 40;
-    const words = summary.split(' ');
+    let traitY = imgHeight + 195;
+    const words = specialTrait.split(' ');
     let line = '';
     
     for (let word of words) {
@@ -147,21 +153,55 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
       const metrics = ctx.measureText(testLine);
       
       if (metrics.width > maxWidth && line) {
-        ctx.fillText(line, 44, summaryY);
-        summaryY += 20;
+        ctx.fillText(line, 44, traitY);
+        traitY += 20;
         line = word;
       } else {
         line = testLine;
       }
     }
     if (line) {
-      ctx.fillText(line, 44, summaryY);
+      ctx.fillText(line, 44, traitY);
+    }
+
+    ctx.font = '600 14px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#374151';
+    ctx.textAlign = 'left';
+    ctx.fillText('📝 Personality Summary', 24, imgHeight + 230);
+
+    ctx.fillStyle = '#f3f4f6';
+    ctx.beginPath();
+    ctx.roundRect(24, imgHeight + 240, width - 48, 35, 12);
+    ctx.fill();
+
+    ctx.font = '13px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = '#4b5563';
+    ctx.textAlign = 'left';
+    
+    const summary = personality.summary;
+    let summaryY = imgHeight + 252;
+    let summaryLine = '';
+    
+    for (let word of summary.split(' ')) {
+      const testLine = summaryLine + (summaryLine ? ' ' : '') + word;
+      const metrics = ctx.measureText(testLine);
+      
+      if (metrics.width > maxWidth && summaryLine) {
+        ctx.fillText(summaryLine, 44, summaryY);
+        summaryY += 18;
+        summaryLine = word;
+      } else {
+        summaryLine = testLine;
+      }
+    }
+    if (summaryLine) {
+      ctx.fillText(summaryLine, 44, summaryY);
     }
 
     ctx.font = '10px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.fillStyle = '#9ca3af';
     ctx.textAlign = 'center';
-    ctx.fillText('Generated by AI Pet Personality Analyzer', width / 2, finalHeight - 20);
+    ctx.fillText('Generated by AI Pet Personality Analyzer', width / 2, finalHeight - 15);
 
     const link = document.createElement('a');
     link.download = `pet-personality-${personality.title.toLowerCase().replace(/\s+/g, '-')}.png`;
@@ -169,6 +209,12 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const getZombieColor = () => {
+    if (personality.zombieApocalypse === 'YES') return 'bg-green-500';
+    if (personality.zombieApocalypse === 'NO') return 'bg-red-500';
+    return 'bg-amber-500';
   };
 
   return (
@@ -186,7 +232,7 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
             />
             <div className="absolute top-4 left-4">
                 <div className="personality-badge bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
-                  <span className="text-xl">{personality.emoji}</span>
+                  <span className="text-xl">🔮</span>
                   <span className="font-bold text-gray-800 text-sm">AI Analyzed</span>
                 </div>
               </div>
@@ -197,35 +243,46 @@ const ResultPage: React.FC<ResultPageProps> = ({ imageData, personality, onRetry
               <div className="inline-block px-4 py-1.5 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold mb-3">
                 Your Pet's Personality
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 flex items-center justify-center gap-2">
-                <span>{personality.emoji}</span>
-                <span>{personality.title}</span>
+              <h2 className="text-2xl font-bold text-gray-900">
+                {personality.title}
               </h2>
             </div>
 
-            <div className="mb-6">
-              <h3 className="font-semibold text-gray-700 mb-3 flex items-center gap-2">
-                <span>🎯</span>
-                <span>Key Traits</span>
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {personality.traits.slice(0, 5).map((trait, index) => (
-                  <span 
-                    key={index}
-                    className="px-3 py-1.5 bg-gray-100 text-gray-700 rounded-full text-sm"
-                  >
-                    {trait}
-                  </span>
-                ))}
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="bg-gray-100 rounded-xl p-4">
+                <h3 className="text-sm font-semibold text-gray-600 mb-2 flex items-center gap-2">
+                  <span>📊</span>
+                  <span>Threat Level</span>
+                </h3>
+                <p className="text-2xl font-bold text-red-500">{personality.threatLevel}</p>
+              </div>
+              <div className="bg-gray-100 rounded-xl p-4">
+                <h3 className="text-sm font-semibold text-gray-600 mb-2 flex items-center gap-2">
+                  <span>🧟</span>
+                  <span>Zombie Apocalypse</span>
+                </h3>
+                <span className={`inline-block px-3 py-1 ${getZombieColor()} text-white text-sm font-bold rounded-full`}>
+                  {personality.zombieApocalypse}
+                </span>
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-4 mb-6">
-              <h3 className="font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <div className="bg-amber-50 rounded-xl p-4 mb-4">
+              <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                <span>🎯</span>
+                <span>Special Trait</span>
+              </h3>
+              <p className="text-gray-600 text-sm">
+                {personality.specialTrait}
+              </p>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-4 mb-6">
+              <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
                 <span>📝</span>
                 <span>Personality Summary</span>
               </h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm">
                 {personality.summary}
               </p>
             </div>
