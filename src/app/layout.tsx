@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     title: 'AI Pet Personality Analyzer',
     description: 'Discover your pet\'s hilarious hidden personality! Upload a photo and get a funny AI-generated analysis.',
     type: 'website',
-    url: 'https://petpersonality.fun',
+    url: 'https://www.chaospaws.com',
     images: [
       {
-        url: 'https://petpersonality.fun/og-image.jpg',
+        url: 'https://www.chaospaws.com/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'AI Pet Personality Analyzer'
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'AI Pet Personality Analyzer',
     description: 'Discover your pet\'s hilarious hidden personality!',
-    images: ['https://petpersonality.fun/og-image.jpg']
+    images: ['https://www.chaospaws.com/og-image.jpg']
   },
   robots: {
     index: true,

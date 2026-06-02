@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://petpersonality.fun/sitemap.xml
+Sitemap: https://www.chaospaws.com/sitemap.xml
